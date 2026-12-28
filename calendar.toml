@@ -2,14 +2,14 @@
 [calendar]
 name = "Taylor'd Wraps Calendar"
 home = "Taylor'd Wraps"
-description = "Taylor'd Wraps on GitHub keeps this calendar: anything its own pages publish is listed here, in your own time zone, ready for Google Calendar or any other app."
+description = "A calendar for Taylor'd Wraps: anything the shop's own pages publish is listed here, in your own time zone, ready for Google Calendar or any other app."
 base_url = "https://taylordwraps.github.io/calendar/"
 default_timezone = "America/New_York"
 id_domain = "taylordwraps.github.io"
 storage_prefix = "taylordwraps-calendar-"
 language = "en"
 theme_key = ""
-join_note = ""
+join_note = "Unofficial: a friend set this calendar up, not Taylor'd Wraps. The shop's own site, <a href=\"https://taylordwraps.com\">taylordwraps.com</a>, is the real one, and one word from the shop hands it over or takes it down."
 
 [site]
 # How this calendar wears its home: kit (the home's arrival kit, from its own address), copy (a small copy of
