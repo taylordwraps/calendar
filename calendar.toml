@@ -9,6 +9,8 @@ id_domain = "taylordwraps.github.io"
 storage_prefix = "taylordwraps-calendar-"
 language = "en"
 theme_key = ""
+# Who keeps this calendar, in the foot: a friend set it up, not the home itself.
+kept_by = "A friend keeps this calendar on GitHub for Taylor'd Wraps"
 join_note = "Unofficial: a friend set this calendar up, not Taylor'd Wraps. The shop's own site, <a href=\"https://taylordwraps.com\">taylordwraps.com</a>, is the real one, and one word from the shop hands it over or takes it down."
 
 [site]
