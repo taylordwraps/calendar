@@ -64,3 +64,46 @@
 .cal-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--foreground); text-decoration: none; font-size: 0.95rem; }
 .cal-nav a:hover { color: var(--accent); text-decoration: underline; }
 .cal-nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+
+/* ------------------------------------------------------------------------------------------------------------------
+   The calendar's own look: cut vinyl (Dec 28, 2026). The board's heading and each date are a strip of vinyl with a clean
+   diagonal cut and a little gloss, hot pink with a teal edge showing behind it, on the site's blush ground by day and its
+   near-black stage by night. The printer's stripe under the bar is the site's own. Headings are the site's Anton, from
+   this address. The line that says this calendar is unofficial stands first, under the name. Nothing moves. */
+@font-face { font-family: "Anton"; src: url("/assets/fonts/anton/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+:root { --cal-radius: 14px; --cal-h1-weight: 400; --font-heading: "Anton", "Arial Black", Impact, "Helvetica Neue", sans-serif; --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+:root, :root[data-theme="dark"] { --background: #0a0a0e; --surface: #15151d; --foreground: #ececf1; --heading: #ececf1; --muted: #a9a9b8; --border: #2c2c3a; --accent: #f472b6; --accent-strong: #f9a8d4;
+  --surface-muted: #25131d; --on-accent: #1a0510; --teal: #2dd4bf; --key: #8a8a9c; --vinyl: #f472b6; --vinyl-low: #ec4899; --vinyl-ink: #1a0510; --gloss: 0.42; }
+:root[data-theme="light"] { --background: #fff7fb; --surface: #ffffff; --foreground: #3b0a24; --heading: #3b0a24; --muted: #7a3b5c; --border: #f5c2dc; --accent: #be185d; --accent-strong: #9d174d;
+  --surface-muted: #fce7f3; --on-accent: #ffffff; --teal: #0f766e; --key: #111827; --vinyl: #be185d; --vinyl-low: #a81450; --vinyl-ink: #ffffff; --gloss: 0.12; }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) { --background: #fff7fb; --surface: #ffffff; --foreground: #3b0a24; --heading: #3b0a24; --muted: #7a3b5c; --border: #f5c2dc; --accent: #be185d;
+  --accent-strong: #9d174d; --surface-muted: #fce7f3; --on-accent: #ffffff; --teal: #0f766e; --key: #111827; --vinyl: #be185d; --vinyl-low: #a81450; --vinyl-ink: #ffffff; --gloss: 0.12; } }
+html body.cal-body { font-size: 1.0625rem; line-height: 1.6; }
+.cal-body .cal-top { border-bottom: 0; background: var(--background); }
+.cal-body .cal-top::after { content: ""; display: block; height: 5px; background: linear-gradient(90deg, #06b6d4 0 25%, #ec4899 25% 50%, #facc15 50% 75%, var(--key) 75%); }
+.cal-body .cal-brand { font-weight: 400; font-size: 1.25rem; letter-spacing: 0.02em; }
+.cal-body .cal-kicker { display: none; }
+.cal-event-page .cal-kicker { display: block; text-transform: none; letter-spacing: 0; font-weight: 700; font-size: 1rem; color: var(--accent); }
+.cal-body .cal-intro { display: flex; flex-direction: column; padding: 2.5rem 0 2.25rem; }
+.cal-body .cal h1 { font-size: clamp(2.6rem, 9vw, 5rem); line-height: 1.04; letter-spacing: 0.01em; margin-bottom: 1rem; }
+.cal-body .cal h2, .cal-body .cal h3 { font-weight: 400; letter-spacing: 0.02em; }
+.cal-body .cal-intro .cal-join { order: 1; margin: 0 0 1rem; padding: 0.75rem 1rem; border: 2px solid var(--accent); border-radius: 12px; background: var(--surface-muted); color: var(--foreground); }
+.cal-body .cal-intro .cal-lead { order: 2; }
+
+/* Vinyl: the strip, its diagonal cut, the gloss across it, the teal edge behind. */
+.cal-body .cal-board { border: 0; background: transparent; padding: 0; margin-bottom: 2.5rem; }
+.cal-body .cal-board h2, .cal-body .cal-day { position: relative; isolation: isolate; width: fit-content; max-width: 100%; border: 0; color: var(--vinyl-ink); padding: 0.5rem 3.1rem 0.5rem 1.2rem; }
+.cal-body .cal-board h2 { font-size: 1.9rem; }
+.cal-body .cal-day { font-size: 1.25rem; margin: 2rem 0 0.9rem; }
+.cal-body .cal-board h2::before, .cal-body .cal-day::before, .cal-body .cal-board h2::after, .cal-body .cal-day::after { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: polygon(0 0, 100% 0, calc(100% - 1.9rem) 100%, 0 100%); }
+.cal-body .cal-board h2::before, .cal-body .cal-day::before { z-index: -2; background: var(--teal); transform: translate(0.45rem, 0.3rem); }
+.cal-body .cal-board h2::after, .cal-body .cal-day::after { background: linear-gradient(112deg, transparent 0 58%, color-mix(in srgb, white calc(var(--gloss) * 100%), transparent) 58.5% 70%, transparent 70.5% 74%, color-mix(in srgb, white calc(var(--gloss) * 70%), transparent) 74.5% 77%, transparent 77.5%), linear-gradient(to bottom, var(--vinyl), var(--vinyl-low)); }
+.cal-body .cal-item { background: var(--surface); padding: 1rem 1.2rem; border-left: 5px solid var(--vinyl); border-radius: 4px 14px 14px 4px; }
+.cal-body .cal-title { font-size: 1.3rem; font-weight: 400; }
+.cal-body .cal-item .cal-time { color: var(--accent); font-size: 1.1rem; }
+.cal-body .cal-empty { max-width: 40rem; margin: 1.2rem 0 0; padding: 1.4rem 1.4rem; background: var(--surface); border: 1px dashed var(--accent); border-radius: 14px; color: var(--foreground); font-size: 1.15rem; }
+.cal-body .cal-btn { border-radius: 999px; }
+@media print { .cal-body .cal-board h2, .cal-body .cal-day { color: #000; } .cal-body .cal-board h2::before, .cal-body .cal-day::before, .cal-body .cal-board h2::after, .cal-body .cal-day::after { display: none; } }
+/* Unofficial, said first on an event's own page too. */
+.cal-body:not(.cal-event-page) .cal-unofficial { display: none; }
+.cal-event-page .cal-unofficial { max-width: 68rem; margin: 0 auto; padding: 0.8rem clamp(1rem, 4vw, 2.5rem) 0; font-size: 0.95rem; }
